@@ -8,6 +8,8 @@ notes.
 - The README has a Troubleshooting section.
 - The README opens with what reask is and a status line, and links the `help wanted` issues.
   CONTRIBUTING says how to contribute with a coding assistant.
+- The README states the Node.js and Python versions the install routes need, and Troubleshooting
+  covers an install that stops on an older interpreter.
 
 ## 0.4.0 (2026-11-06)
 
