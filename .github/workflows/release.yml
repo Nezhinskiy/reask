@@ -31,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0    # the whole history, to check the tag against main
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           # A pinned uv, and no cache on the release path: a cache written by any branch could
           # otherwise feed what gets published. The build backend is pinned in pyproject.toml.
