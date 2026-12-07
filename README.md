@@ -92,7 +92,7 @@ With reask installed, the same words bring back:
 
 Both replies are real output from Claude Opus 5.5 on a small test project, trimmed to this one
 question. The reask reply came from a build between 0.3.0 and 0.4.0 whose `SKILL.md` matched
-0.3.0 apart from the version number. 0.4.0 changed the skill since. The full transcript is not
+0.3.0 apart from the version number. 0.4.0 has changed the skill since then. The full transcript is not
 published. In this run the agent offered option A for the first time and dropped its own earlier
 plan. That does not happen on every question.
 
