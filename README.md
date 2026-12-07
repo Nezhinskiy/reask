@@ -11,12 +11,11 @@ ask the same question again as a briefing you can decide from.
 **Status:** alpha. Latest release 0.4.0 (2026-11-06), one maintainer. CI tests the Claude Code
 installs only; the Codex, Cursor and Gemini CLI install lines below are not tested here.
 
-**Five letters, and you understand the decision.** Your agent asked you something and you cannot
-answer it: you lost the context, the options are jargon, or you cannot see what actually differs
-between them. Type `/reask`. The same question comes back written for someone who just walked in:
-what is being built and why this decision matters now, every name from the session explained, the
-pros and cons of every option, a recommendation, and how sure the agent is. Always in your
-language.
+Your agent asked you something, and you cannot answer. Maybe you lost the context, or the options
+are full of names from an hour ago. Type `/reask`. The same question comes back written for someone
+who just walked in. It says what is being built and why the decision matters now, and explains each
+name from the session. Each option gets its pros and cons. The recommendation says how sure the
+agent is. The reply is in your language.
 
 ```bash
 npx skills add Nezhinskiy/reask --global --agent claude-code   # Claude Code
@@ -43,8 +42,7 @@ words work too: "ask again", "I don't get the question".
 
 **2. Only the questions worth thinking about.** When Claude Code asks several questions in a form,
 answer the easy ones as usual and write `/reask` in the Other field of the ones you want to think
-through. Only those come back, and the answers you gave stay. Nothing gets longer where you did
-not ask for it.
+through. Only those come back, and the answers you gave stay.
 
 **3. Say what you need.** Anything after the command steers the re-ask:
 
@@ -56,12 +54,11 @@ not ask for it.
 
 **Read how sure it is.** The recommendation says how firm it is, and that tells you where to spend
 your attention. "Firm" means a fact settles it, and you can usually skim. "Leaning" or "a
-close call" means a real fork: read it carefully, because a mistake would be here.
+close call" means a real fork, so read that one carefully.
 
 **It looks again before it recommends.** The agent argues against its own first lean and checks
 the fact that lean rests on in your project. Sometimes a new option appears or the recommendation
-changes, and it says so in one line. Even when you do not take the new option, you see the
-decision more widely.
+changes, and it says so in one line.
 
 ## Example
 
@@ -94,21 +91,20 @@ With reask installed, the same words bring back:
 > **Recommendation:** A, leaning. It replaces my earlier pick (B) because adding a column with a fixed default is instant, so the column can be NOT NULL from the start. B's advantage only matters while the fill-in script is running.
 
 Both replies are real output from Claude Opus 5.5 on a small test project, trimmed to this one
-question. The reask reply came from a pre-release build between 0.3.0 and 0.4.0, whose `SKILL.md`
-differs from the released 0.3.0 only in its version number; 0.4.0 has changed the skill since. The
-transcript is not published in this repository. The first option here is new: the agent had not
-offered it before, and it replaced its own earlier plan. That does not happen on every question,
-and the option is yours to take or leave.
+question. The reask reply came from a build between 0.3.0 and 0.4.0 whose `SKILL.md` matched
+0.3.0 apart from the version number. 0.4.0 has changed the skill since then. The full transcript is not
+published. In this run the agent offered option A for the first time and dropped its own earlier
+plan. That does not happen on every question.
 
 In Claude Code the question arrives with its answers as options to pick, the recommended one
 first.
 
 ## Why it works
 
-Agents ask good questions in the wrong register: they have the whole session in context and
-you do not. reask fixes the register, not the question. It keeps the decision yours (it never
-starts on its default), states each option's downside at full strength, and ties the
-recommendation to facts from your work, so you can overrule it with one reply.
+When an agent asks, it has the whole session in context, and you often do not. reask keeps the
+question and rewrites it for a reader who lacks that context. The agent does not start on its own
+default while it waits for you. Each option's downside is stated in full. The recommendation rests
+on facts from your project, so you can overrule it with one reply.
 
 It does not ask questions of its own. Tools that interview you before a task starts decide *what*
 to ask; reask works on a question the agent has already asked and you cannot yet answer.
