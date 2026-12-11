@@ -1,7 +1,7 @@
 [project]
 name = "reask"
 dynamic = ["version"]
-description = "An agent skill that re-asks a pending question as a self-contained briefing"
+description = "An Agent Skill for any coding agent that makes it explain and ask again a question you cannot answer, as a self-contained briefing"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

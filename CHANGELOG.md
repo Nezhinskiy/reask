@@ -11,8 +11,9 @@ notes.
 - The README says which runtime each install route needs (Node.js 22.20 or later for the Skills
   CLI, Python 3.11 or later for the Python route), and Troubleshooting covers an install that
   fails because that runtime is missing or too old.
-- The README has an FAQ. Release notes start with the README's opening paragraph, which says what
-  reask is.
+- The README opens with what reask is, for any coding agent that loads Agent Skills, and has an
+  FAQ. Badges show the supported coding agents and platforms. The PyPI summary and the plugin's
+  description use the same words. Release notes start with the README's opening paragraph.
 
 ## 0.4.0 (2026-11-06)
 

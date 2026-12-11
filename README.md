@@ -3,12 +3,14 @@
 [![ci](https://github.com/Nezhinskiy/reask/actions/workflows/ci.yml/badge.svg)](https://github.com/Nezhinskiy/reask/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/reask)](https://pypi.org/project/reask/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Nezhinskiy/reask/blob/main/LICENSE)
+[![coding agents: any (Agent Skills)](https://img.shields.io/badge/coding_agents-any_%28Agent_Skills%29-blue)](https://github.com/Nezhinskiy/reask#which-coding-agents-does-reask-work-with)
+[![platforms: macOS | Linux | Windows](https://img.shields.io/badge/platforms-macOS_%7C_Linux_%7C_Windows-blue)](https://github.com/Nezhinskiy/reask/actions/workflows/ci.yml)
 
-reask is an [Agent Skill](https://agentskills.io) that makes your coding agent re-ask a question
-you cannot answer. The question comes back as a self-contained briefing: the context you lost,
-each option with its pros and cons, and a recommendation that says how sure the agent is. The
-skill is one file, [`SKILL.md`](https://github.com/Nezhinskiy/reask/blob/main/skills/reask/SKILL.md),
-for Claude Code, Codex, Cursor, Gemini CLI and other agents that load Agent Skills.
+reask is an [Agent Skill](https://agentskills.io) for any coding agent. When your agent asks a
+question you cannot answer, reask makes it explain and ask again, as a self-contained briefing with
+the context you lost, each option's pros and cons, and a recommendation that says how sure it is.
+It is one file, [`SKILL.md`](https://github.com/Nezhinskiy/reask/blob/main/skills/reask/SKILL.md),
+for agents that load Agent Skills, such as Claude Code, Codex, Cursor or Gemini CLI.
 
 **Status:** alpha. Latest release 0.4.0 (2026-11-06), one maintainer. CI tests the Claude Code
 installs only; the Codex, Cursor and Gemini CLI install lines below are not tested here.
@@ -172,16 +174,18 @@ with the transcript.
 
 ### Which coding agents does reask work with?
 
-Any agent that loads Agent Skills can load it, because the skill is one `SKILL.md` file. The
-install lines above cover Claude Code, Codex, Cursor and Gemini CLI. CI installs and checks it in
-Claude Code only, so the other three are not tested here
+Any coding agent that loads Agent Skills, because reask is one `SKILL.md` file of instructions and
+no code. The install lines above cover Claude Code, Codex, Cursor and Gemini CLI. CI checks only
+that the Claude Code installs put the file in place. No CI job runs the skill in an agent, and the
+Codex, Cursor and Gemini CLI installs are not tested here
 ([issue 15](https://github.com/Nezhinskiy/reask/issues/15)).
 
 ### How is it different from asking the agent to rephrase?
 
-A rephrase rewords the question. reask makes the agent rebuild it for someone with no context:
-what is being built, why the decision matters now, each option with its downside, and a
-recommendation it has checked against your project. In the
+reask rebuilds the question for someone with no context, and a rephrase only rewords it. The
+re-ask says what is being built and why the decision matters now, and gives each option with its
+downside. Its recommendation names the fact it rests on, checked in your project when a quick look
+can settle it. In the
 [Example](https://github.com/Nezhinskiy/reask#example), "Can you rephrase it simply?" brought back a
 shorter version of the same question.
 
@@ -189,6 +193,17 @@ shorter version of the same question.
 
 No. The agent recommends an option and says how sure it is (firm, leaning or a close call), then
 ends on the question and waits for your answer. It does not start on its own default.
+
+### Do I have to type /reask?
+
+No. Plain words such as "ask again" or "I don't get the question" work too. The agent can also
+re-ask by itself when you answer its question with confusion instead of a choice.
+
+### Will it change my code?
+
+No. To check a fact, the agent may read files in your project, and it may write one HTML file to a
+temporary directory to show you a layout. It changes nothing in your project and does not start
+the work while it waits for your answer.
 
 ### Does it work in languages other than English?
 
