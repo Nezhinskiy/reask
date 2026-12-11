@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "reask",
   "displayName": "reask",
-  "description": "Re-ask a pending question as a self-contained briefing: context, a live example, options with pros and cons, a recommendation, one question.",
-  "version": "0.4.0",
+  "description": "Makes your coding agent explain and ask again a question you cannot answer, as a self-contained briefing with the context you lost, each option's pros and cons, and a recommendation that says how sure it is.",
+  "version": "1.0.0",
   "author": {
     "name": "Mikhail Nezhinsky",
     "url": "https://github.com/Nezhinskiy"
