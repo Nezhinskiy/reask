@@ -4,9 +4,11 @@
 [![PyPI](https://img.shields.io/pypi/v/reask)](https://pypi.org/project/reask/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Nezhinskiy/reask/blob/main/LICENSE)
 
-reask is an [Agent Skill](https://agentskills.io) for developers who work with Claude Code, Codex,
-Cursor or Gemini CLI. When your coding agent asks a question you cannot answer, `/reask` makes it
-ask the same question again as a briefing you can decide from.
+reask is an [Agent Skill](https://agentskills.io) that makes your coding agent re-ask a question
+you cannot answer. The question comes back as a self-contained briefing: the context you lost,
+each option with its pros and cons, and a recommendation that says how sure the agent is. The
+skill is one file, [`SKILL.md`](https://github.com/Nezhinskiy/reask/blob/main/skills/reask/SKILL.md),
+for Claude Code, Codex, Cursor, Gemini CLI and other agents that load Agent Skills.
 
 **Status:** alpha. Latest release 0.4.0 (2026-11-06), one maintainer. CI tests the Claude Code
 installs only; the Codex, Cursor and Gemini CLI install lines below are not tested here.
@@ -14,8 +16,7 @@ installs only; the Codex, Cursor and Gemini CLI install lines below are not test
 Your agent asked you something, and you cannot answer. Maybe you lost the context, or the options
 are full of names from an hour ago. Type `/reask`. The same question comes back written for someone
 who just walked in. It says what is being built and why the decision matters now, and explains each
-name from the session. Each option gets its pros and cons. The recommendation says how sure the
-agent is. The reply is in your language.
+name from the session. The reply is in your language.
 
 ```bash
 npx skills add Nezhinskiy/reask --global --agent claude-code   # Claude Code
@@ -26,8 +27,7 @@ npx skills add Nezhinskiy/reask --global --agent gemini-cli    # Gemini CLI
 
 These use the [Skills CLI](https://github.com/vercel-labs/skills), which needs Node.js 22.20 or
 later. The Claude Code plugin, Python and claude.ai routes are
-[further down](https://github.com/Nezhinskiy/reask#more-ways-to-install). The skill is one file,
-[`SKILL.md`](https://github.com/Nezhinskiy/reask/blob/main/skills/reask/SKILL.md).
+[further down](https://github.com/Nezhinskiy/reask#more-ways-to-install).
 
 ## How to use it
 
@@ -106,8 +106,8 @@ question and rewrites it for a reader who lacks that context. The agent does not
 default while it waits for you. Each option's downside is stated in full. The recommendation rests
 on facts from your project, so you can overrule it with one reply.
 
-It does not ask questions of its own. Tools that interview you before a task starts decide *what*
-to ask; reask works on a question the agent has already asked and you cannot yet answer.
+It does not ask questions of its own. Tools that ask clarifying questions before a task starts
+decide *what* to ask; reask works on a question the agent has already asked and you cannot yet answer.
 
 ## More ways to install
 
@@ -167,6 +167,33 @@ because it has already moved on. Name the decision: `/reask the question about t
 **Something else.** Open a
 [skill behaviour issue](https://github.com/Nezhinskiy/reask/issues/new?template=skill_behaviour.yml)
 with the transcript.
+
+## FAQ
+
+### Which coding agents does reask work with?
+
+Any agent that loads Agent Skills can load it, because the skill is one `SKILL.md` file. The
+install lines above cover Claude Code, Codex, Cursor and Gemini CLI. CI installs and checks it in
+Claude Code only, so the other three are not tested here
+([issue 15](https://github.com/Nezhinskiy/reask/issues/15)).
+
+### How is it different from asking the agent to rephrase?
+
+A rephrase rewords the question. reask makes the agent rebuild it for someone with no context:
+what is being built, why the decision matters now, each option with its downside, and a
+recommendation it has checked against your project. In the
+[Example](https://github.com/Nezhinskiy/reask#example), "Can you rephrase it simply?" brought back a
+shorter version of the same question.
+
+### Does reask make the decision for me?
+
+No. The agent recommends an option and says how sure it is (firm, leaning or a close call), then
+ends on the question and waits for your answer. It does not start on its own default.
+
+### Does it work in languages other than English?
+
+Yes. The re-ask is written in the language of your own words, what you typed or said, not the
+language of pasted text or tool output.
 
 ## Contributing and security
 

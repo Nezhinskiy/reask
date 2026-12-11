@@ -11,6 +11,8 @@ notes.
 - The README says which runtime each install route needs (Node.js 22.20 or later for the Skills
   CLI, Python 3.11 or later for the Python route), and Troubleshooting covers an install that
   fails because that runtime is missing or too old.
+- The README has an FAQ. Release notes start with the README's opening paragraph, which says what
+  reask is.
 
 ## 0.4.0 (2026-11-06)
 
