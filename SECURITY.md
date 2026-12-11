@@ -44,7 +44,7 @@ Out of scope:
 
 ## Supported versions
 
-reask is pre-1.0. Only the latest release is supported, and a security fix ships as a new patch
+Only the latest release is supported, and a security fix ships as a new patch
 release. That release is what reaches every channel: Claude Code offers plugin users an update
 only when `.claude-plugin/plugin.json`'s version changes, PyPI serves it to the next
 `uvx reask install`, and Skills CLI users receive it with `npx skills update`.

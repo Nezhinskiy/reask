@@ -3,17 +3,18 @@
 Newest first. Every entry is written for users: a release's section becomes its GitHub Release
 notes.
 
-## Unreleased
+## 1.0.0 (2026-12-11)
 
-- The README has a Troubleshooting section.
-- The README opens with what reask is and a status line, and links the `help wanted` issues.
-  CONTRIBUTING says how to contribute with a coding assistant.
-- The README says which runtime each install route needs (Node.js 22.20 or later for the Skills
-  CLI, Python 3.11 or later for the Python route), and Troubleshooting covers an install that
-  fails because that runtime is missing or too old.
-- The README opens with what reask is, for any coding agent that loads Agent Skills, and has an
-  FAQ. Badges show the supported coding agents and platforms. The PyPI summary and the plugin's
-  description use the same words. Release notes start with the README's opening paragraph.
+- reask is stable. The skill works as in 0.4.0. This release changes the documentation, the
+  descriptions and the CI.
+- The README opens with what reask is, for any coding agent that loads Agent Skills, with badges
+  for the supported coding agents and platforms and a status line. It has an FAQ and a
+  Troubleshooting section. It says which runtime each install route needs: Node.js 22.20 or later
+  for the Skills CLI, Python 3.11 or later for the Python route.
+- The PyPI summary and the plugin's description use the same words as the README.
+- CONTRIBUTING says how to contribute with a coding assistant, and the README links the
+  `help wanted` issues.
+- CI installs the skill with Skills CLI 1.10.1 and validates the plugin with Claude Code 2.1.341.
 
 ## 0.4.0 (2026-11-06)
 
