@@ -12,7 +12,7 @@ the context you lost, each option's pros and cons, and a recommendation that say
 It is one file, [`SKILL.md`](https://github.com/Nezhinskiy/reask/blob/main/skills/reask/SKILL.md),
 for agents that load Agent Skills, such as Claude Code, Codex, Cursor or Gemini CLI.
 
-**Status:** alpha. Latest release 0.4.0 (2026-11-06), one maintainer. CI tests the Claude Code
+**Status:** stable. Latest release 1.0.0 (2026-12-11), one maintainer. CI tests the Claude Code
 installs only; the Codex, Cursor and Gemini CLI install lines below are not tested here.
 
 Your agent asked you something, and you cannot answer. Maybe you lost the context, or the options
