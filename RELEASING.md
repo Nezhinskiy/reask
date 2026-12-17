@@ -39,7 +39,8 @@ gh api repos/Nezhinskiy/reask/rulesets --jq '[.[] | .name]'                     
    `chore(release): X.Y.Z`:
 
    - Set the version in `skills/reask/SKILL.md`'s `metadata.version` (the Python package reads
-     its version from there) and in `.claude-plugin/plugin.json`.
+     its version from there), in `.claude-plugin/plugin.json` and in the root `plugin.json`
+     (the manifest GitHub Copilot reads).
    - Rename `## Unreleased` in `CHANGELOG.md` to `## X.Y.Z (YYYY-MM-DD)` and edit it for users:
      its body becomes the GitHub Release notes verbatim.
 

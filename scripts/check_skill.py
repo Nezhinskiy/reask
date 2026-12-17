@@ -1,8 +1,13 @@
 """Check the skill package: one skill folder, its frontmatter, the plugin manifests, one version.
 
-The version is written in three places: SKILL.md's metadata.version (which is also the Python
+The version is written in four places: SKILL.md's metadata.version (which is also the Python
 package's version, through pyproject.toml's [tool.hatch.version]), .claude-plugin/plugin.json,
-and CHANGELOG.md's newest release heading. When given, the release tag is a fourth. All must agree.
+plugin.json at the root, and CHANGELOG.md's newest release heading. When given, the release tag
+is a fifth. All must agree.
+
+plugin.json at the root is the Agent Plugins 1.0.0 manifest that GitHub Copilot and the
+awesome-copilot marketplace read. Its schema allows fewer fields than Claude Code's, so it is a
+second file rather than the same one, and every field it holds must equal Claude Code's.
 Run with no arguments in CI and with `--tag vX.Y.Z` in the release workflow.
 
 The frontmatter is read with regular expressions rather than a YAML parser, to keep the project
@@ -23,6 +28,19 @@ NAME = "reask"
 SKILL = Path("skills") / NAME / "SKILL.md"
 DESCRIPTION_LIMIT = 1024  # the Agent Skills specification's cap
 IGNORED = {".git", ".venv", "build", "dist"}
+AGENT_PLUGINS_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+AGENT_PLUGINS_FIELDS = {
+    "$schema",
+    "name",
+    "version",
+    "description",
+    "author",
+    "homepage",
+    "repository",
+    "license",
+    "keywords",
+    "extensions",
+}
 
 
 def _frontmatter(skill: str) -> str | None:
@@ -35,8 +53,8 @@ def _field(frontmatter: str, pattern: str) -> str | None:
     return match.group(1) if match else None
 
 
-def _json(root: Path, name: str) -> dict[str, Any]:
-    data: dict[str, Any] = json.loads((root / ".claude-plugin" / name).read_text("utf-8"))
+def _json(root: Path, name: str, directory: str = ".claude-plugin") -> dict[str, Any]:
+    data: dict[str, Any] = json.loads((root / directory / name).read_text("utf-8"))
     return data
 
 
@@ -45,6 +63,7 @@ def versions(root: Path) -> dict[str, str | None]:
     return {
         "SKILL.md metadata.version": _field(frontmatter, r'^\s+version:\s*"([^"]+)"\s*$'),
         ".claude-plugin/plugin.json": _json(root, "plugin.json").get("version"),
+        "plugin.json": _json(root, "plugin.json", ".").get("version"),
         "CHANGELOG.md's newest release": release_notes.latest(
             (root / "CHANGELOG.md").read_text(encoding="utf-8")
         ),
@@ -79,6 +98,13 @@ def structure(root: Path) -> list[str]:
     plugin = _json(root, "plugin.json")
     if plugin.get("name") != NAME or "skills" in plugin:
         problems.append(f'plugin.json must be named {NAME!r} and must not override "skills"')
+    agent = _json(root, "plugin.json", ".")
+    if agent.get("$schema") != AGENT_PLUGINS_SCHEMA:
+        problems.append(f"the root plugin.json's $schema must be {AGENT_PLUGINS_SCHEMA}")
+    if extra := sorted(set(agent) - AGENT_PLUGINS_FIELDS):
+        problems.append(f"the root plugin.json has fields outside Agent Plugins 1.0.0: {extra}")
+    if differ := sorted(k for k in agent if k != "$schema" and agent[k] != plugin.get(k)):
+        problems.append(f"the root plugin.json differs from .claude-plugin's in {differ}")
     market = _json(root, "marketplace.json")
     entries = [(p.get("name"), p.get("source")) for p in market.get("plugins", [])]
     if entries != [(NAME, "./")]:

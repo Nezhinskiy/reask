@@ -11,6 +11,7 @@ FILES = (
     "skills/reask/SKILL.md",
     ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
+    "plugin.json",
 )
 SKILL = "skills/reask/SKILL.md"
 
@@ -58,6 +59,7 @@ def test_wrong_tag_fails(tree: Path, tag: str) -> None:
         ("CHANGELOG.md", "## {v} (", "## 0.0.9 (", "CHANGELOG.md's newest release"),
         (".claude-plugin/plugin.json", '"version": "{v}"', '"version": "0.0.9"', ".claude-plugin"),
         (SKILL, 'version: "{v}"', 'version: "0.0.9"', ".claude-plugin"),
+        ("plugin.json", '"version": "{v}"', '"version": "0.0.9"', "plugin.json:"),
     ],
 )
 def test_a_stale_version_source_fails(
@@ -109,6 +111,22 @@ def test_an_overlong_description_fails(tree: Path) -> None:
 def test_a_plugin_overriding_the_skills_directory_fails(tree: Path) -> None:
     _edit(tree / ".claude-plugin/plugin.json", '"license"', '"skills": ["./"],\n  "license"')
     assert _problems(tree, "plugin.json")
+
+
+def test_a_root_manifest_drifting_from_the_plugin_fails(tree: Path) -> None:
+    _edit(tree / "plugin.json", '"briefing"', '"briefings"')
+    assert _problems(tree, "the root plugin.json differs from .claude-plugin's in ['keywords']")
+
+
+def test_a_root_manifest_with_a_claude_only_field_fails(tree: Path) -> None:
+    # Copilot's intake rejects any field the Agent Plugins schema does not list.
+    _edit(tree / "plugin.json", '"license"', '"displayName": "reask",\n  "license"')
+    assert _problems(tree, "the root plugin.json has fields outside Agent Plugins 1.0.0")
+
+
+def test_a_root_manifest_with_another_schema_fails(tree: Path) -> None:
+    _edit(tree / "plugin.json", "agent-plugins.org", "json.schemastore.org")
+    assert _problems(tree, "the root plugin.json's $schema must be")
 
 
 def test_a_marketplace_pointing_elsewhere_fails(tree: Path) -> None:

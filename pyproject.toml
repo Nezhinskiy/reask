@@ -46,7 +46,7 @@ pattern = 'version: "(?P<version>[^"]+)"'
 
 # What building and testing need; the repository's CI and community files stay on GitHub.
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/skills", "/scripts", "/tests", "/.claude-plugin", "/CHANGELOG.md"]
+include = ["/src", "/skills", "/scripts", "/tests", "/.claude-plugin", "/plugin.json", "/CHANGELOG.md"]
 
 [tool.uv]
 # The release attests whatever the build backend produces, so the backend is pinned too.
