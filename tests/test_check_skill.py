@@ -118,6 +118,34 @@ def test_a_root_manifest_drifting_from_the_plugin_fails(tree: Path) -> None:
     assert _problems(tree, "the root plugin.json differs from .claude-plugin's in ['keywords']")
 
 
+def test_a_field_dropped_from_the_root_manifest_fails(tree: Path) -> None:
+    _edit(tree / "plugin.json", '"license": "MIT",\n  ', "")
+    assert _problems(tree, "the root plugin.json differs from .claude-plugin's in ['license']")
+
+
+def test_a_shared_field_only_in_the_claude_manifest_fails(tree: Path) -> None:
+    for name in ("plugin.json", ".claude-plugin/plugin.json"):
+        _edit(tree / name, '"homepage": "https://github.com/Nezhinskiy/reask",\n  ', "")
+    assert check_skill.check(tree) == []
+    _edit(
+        tree / ".claude-plugin/plugin.json",
+        '"license"',
+        '"homepage": "https://x.test",\n  "license"',
+    )
+    assert _problems(tree, "the root plugin.json differs from .claude-plugin's in ['homepage']")
+
+
+def test_a_root_manifest_without_a_description_fails(tree: Path) -> None:
+    # awesome-copilot's spec gate requires name, version and description.
+    _edit(tree / "plugin.json", '"description":', '"_":')
+    assert _problems(tree, "the root plugin.json lacks ['description']")
+
+
+def test_a_stale_root_version_is_reported_once(tree: Path) -> None:
+    _edit(tree / "plugin.json", f'"version": "{_version(tree)}"', '"version": "0.0.9"')
+    assert check_skill.check(tree) == [f"plugin.json: '0.0.9' != SKILL.md's '{_version(tree)}'"]
+
+
 def test_a_root_manifest_with_a_claude_only_field_fails(tree: Path) -> None:
     # Copilot's intake rejects any field the Agent Plugins schema does not list.
     _edit(tree / "plugin.json", '"license"', '"displayName": "reask",\n  "license"')

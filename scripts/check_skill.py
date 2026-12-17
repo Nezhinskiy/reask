@@ -7,7 +7,8 @@ is a fifth. All must agree.
 
 plugin.json at the root is the Agent Plugins 1.0.0 manifest that GitHub Copilot and the
 awesome-copilot marketplace read. Its schema allows fewer fields than Claude Code's, so it is a
-second file rather than the same one, and every field it holds must equal Claude Code's.
+second file rather than the same one. Each field the two formats share must hold the same value in
+both files or be absent from both; its version is compared above with the other version sources.
 Run with no arguments in CI and with `--tag vX.Y.Z` in the release workflow.
 
 The frontmatter is read with regular expressions rather than a YAML parser, to keep the project
@@ -41,6 +42,9 @@ AGENT_PLUGINS_FIELDS = {
     "keywords",
     "extensions",
 }
+# The fields both manifest formats define. `version` is left to versions(), so that one stale
+# version is reported once.
+SHARED_FIELDS = sorted(AGENT_PLUGINS_FIELDS - {"$schema", "extensions", "version"})
 
 
 def _frontmatter(skill: str) -> str | None:
@@ -103,7 +107,9 @@ def structure(root: Path) -> list[str]:
         problems.append(f"the root plugin.json's $schema must be {AGENT_PLUGINS_SCHEMA}")
     if extra := sorted(set(agent) - AGENT_PLUGINS_FIELDS):
         problems.append(f"the root plugin.json has fields outside Agent Plugins 1.0.0: {extra}")
-    if differ := sorted(k for k in agent if k != "$schema" and agent[k] != plugin.get(k)):
+    if missing := [k for k in ("name", "version", "description") if not agent.get(k)]:
+        problems.append(f"the root plugin.json lacks {missing}, which Agent Plugins requires")
+    if differ := [k for k in SHARED_FIELDS if agent.get(k) != plugin.get(k)]:
         problems.append(f"the root plugin.json differs from .claude-plugin's in {differ}")
     market = _json(root, "marketplace.json")
     entries = [(p.get("name"), p.get("source")) for p in market.get("plugins", [])]

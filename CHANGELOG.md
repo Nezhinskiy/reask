@@ -3,7 +3,7 @@
 Newest first. Every entry is written for users: a release's section becomes its GitHub Release
 notes.
 
-## Unreleased
+## 1.0.1 (2026-12-17)
 
 - GitHub Copilot can install reask as a plugin: a `plugin.json` at the repository root describes
   it in the Agent Plugins 1.0.0 format that Copilot and the awesome-copilot marketplace read. CI
