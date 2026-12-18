@@ -29,7 +29,8 @@ npx skills add Nezhinskiy/reask --global --agent gemini-cli    # Gemini CLI
 
 These use the [Skills CLI](https://github.com/vercel-labs/skills), which needs Node.js 22.20 or
 later. The Claude Code plugin, Python and claude.ai routes are
-[further down](https://github.com/Nezhinskiy/reask#more-ways-to-install).
+[further down](https://github.com/Nezhinskiy/reask#more-ways-to-install). reask is also listed in
+Anthropic's [Claude plugin directory](https://claude.ai/plugins/id/66c27359-8dac-4215-b4f7-20b5910e86b6%40anthropic-plugin-directory).
 
 ## How to use it
 
@@ -137,7 +138,9 @@ or `pipx run reask install`. This writes `~/.claude/skills/reask/SKILL.md` (unde
 `--skills-dir PATH` any other location. `reask print` prints the skill and `reask uninstall`
 removes it. Neither command overwrites or deletes a copy you have edited unless you pass `--force`.
 
-**claude.ai and Claude Desktop:** download `reask-skill.zip` from the
+**claude.ai and Claude Desktop:** open reask in the
+[Claude plugin directory](https://claude.ai/plugins/id/66c27359-8dac-4215-b4f7-20b5910e86b6%40anthropic-plugin-directory)
+and select **Add**. Or download `reask-skill.zip` from the
 [latest release](https://github.com/Nezhinskiy/reask/releases/latest) and upload it under
 Settings > Capabilities > Skills.
 
