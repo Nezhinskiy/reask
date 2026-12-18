@@ -78,11 +78,15 @@ gh api repos/Nezhinskiy/reask/rulesets --jq '[.[] | .name]'                     
 
    ```bash
    git switch directory
-   git checkout vX.Y.Z -- .claude-plugin skills README.md LICENSE
+   git checkout vX.Y.Z -- .claude-plugin skills LICENSE
    git commit -m "chore: plugin files for the Anthropic directory, from vX.Y.Z"
    git push origin directory
    git switch main
    ```
+
+   Leave `README.md` out. The directory refuses, without a human review, any change to the README
+   text of a plugin whose README has install commands, code blocks or links, so the `directory`
+   branch keeps the README of the listed version.
 
    The directory scans the new commit within about 6 hours, or at once with **Check for new
    commits** on the plugin's page. If a passing version does not go live by itself, select
